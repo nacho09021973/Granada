@@ -2,16 +2,16 @@
   "obj": "renders/previas/cupula_campo_vigente_1400.obj",
   "sha256_obj": "23ee5e06e3fd0b1dbc74746e9f8951a4febc5b1ec70253c9d93e6c942b8ceb45",
   "sha256_mtl": "b78a5fdc88d23e176723362bc800e217b2ccd108a3f6d60394ac18f4a1cc7c47",
-  "sha256_glb": "e0eefe27b430106b855aad002e1fc44ec45d9f5942dd15d3d604c062e4ed6fc4",
+  "sha256_glb": "f4e7fd520058533a637e67e466cf98143f8e54bed17944bf9ff030e8a3bbcec0",
   "blender": "4.5.15 LTS",
   "cateto_m": 0.22381466813208983,
   "suelo_m": -11.272,
   "mallas": 181,
   "triangulos": 1092992,
-  "bytes_gzip": 21653375,
+  "bytes_gzip": 21651431,
   "borde_clave": 266,
   "cota_max_clave_m": 4.67,
-  "puntos_visibilidad": 546152,
+  "puntos_visibilidad": 543285,
   "muestras_de_ventana": 16,
   "geometria_presentacion": [
     "clave",
@@ -197,7 +197,16 @@
       }
     }
   },
-  "iluminacion_vertices": "Conservada del control 0038; no recalculada tras el ajuste geom\u00e9trico",
+  "iluminacion_vertices": {
+    "metodo": "luz_de_vanos recalculada sobre esta geometr\u00eda (scripts/reiluminar_visita.py)",
+    "sha256_script": "12f1151e8df2750cd7ae8dec200580b81a221ca870edaaeade43785987becbb7",
+    "sha256_glb_entrada": "e0eefe27b430106b855aad002e1fc44ec45d9f5942dd15d3d604c062e4ed6fc4",
+    "vertices": 1163378,
+    "cambio_mediano": 0.0,
+    "cambio_p95": 0.3398,
+    "cambio_max": 0.6815,
+    "vertices_cambio_mayor_0_05": 245301
+  },
   "ensayo_perfil": {
     "script": "scripts/ensayar_perfil_normal.py",
     "informe": "datos/ensayo_perfil_normal.json"

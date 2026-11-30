@@ -1,6 +1,6 @@
 # Próximos pasos
 
-Estado a 2026-11-30 (visita en 0048). Documento de trabajo: se actualiza, no se conserva como
+Estado a 2026-11-30 (visita en 0049). Documento de trabajo: se actualiza, no se conserva como
 histórico. El registro de decisiones va en `docs/decisiones/`.
 
 ---
@@ -33,6 +33,12 @@ cupulín se mide ahora siguiendo su desplazamiento (`--seguir-cupulin`).
 798 tests. **Pendiente:** comprobar la navegación web en un equipo con
 navegador sin ventana, la clave, la línea del borde de la repisa y la
 contradicción del remate. [0048](docs/decisiones/0048-perfil-0047-en-la-visita.md).
+
+**Luz de vértices, 0049.** La luz de los vanos guardada en el GLB era la de
+la geometría anterior a 0040 y 0048 (anillo oscuro falso alrededor de la
+cúpula). Recalculada con el mismo método del exportador, con control
+que lo reproduce exactamente; misma geometría.
+[0049](docs/decisiones/0049-luz-de-vertices-recalculada.md).
 
 ---
 
