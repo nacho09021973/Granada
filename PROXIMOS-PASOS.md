@@ -12,8 +12,14 @@ cúpula hacia la silueta de la sección: por distancia al muro y por cota.
 Desde +1,5 m, la primera ajusta la silueta a ±0,1 m. En el arranque falla:
 hunde 170 565 vértices bajo z = 0. La segunda no hunde nada, pero aplasta
 los cupulines, estira una banda a media altura y no corrige la clave. La
-visita sigue en 0043. **Siguiente:** ajuste local del arranque en el paño 00
-(opción 2). [Ensayo 0045](docs/decisiones/0045-ensayo-de-altura-global.md).
+visita sigue en 0043. [Ensayo 0045](docs/decisiones/0045-ensayo-de-altura-global.md).
+
+**Arranque en el paño 00, 0046.** La silueta baja la forman los anillos del
+campo (hiladas 01–15) y los cupulines, no piezas propias del paño. Empujarlos
+en horizontal en el sector del paño ajusta la silueta hasta +1 m, pero al
+empalmar con el modelo sin tocar se forma un pliegue entre 1,2 y 2,0 m. No se
+aplica. **Siguiente:** corrección en perpendicular al perfil, en las ocho caras.
+[Ensayo 0046](docs/decisiones/0046-ensayo-de-arranque-en-el-pano-00.md).
 
 ---
 
