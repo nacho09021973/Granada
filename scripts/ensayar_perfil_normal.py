@@ -14,9 +14,11 @@ exactamente Dv: es continua en las esquinas. El vertical se aplica tal cual.
 Supuestos declarados:
 - s(z): 0 bajo Z_BASE (la hilada 01 comparte vértices con los apoyos fijos
   hasta 0,203 m) y pleno desde Z_PLENO;
-- por dentro del final de Cm (r < r_tope ≈ 0,52 m), el componente horizontal
-  se reduce linealmente con r hasta 0 en el eje. La sección termina en el
-  borde de la lámina (+4,529 m), así que la clave no está medida [UNVERIFIED];
+- zona central (0050): el componente horizontal es 0 para r <= R_PLANTA[0]
+  y sube con smoothstep hasta pleno en R_PLANTA[1]. Entre 0,2 y 0,9 m de radio
+  la planta de 0043 coincidía con la ortofoto (0044) y la sección no llega a la
+  clave; en 0047 la corona encogía un 60 % en planta. Con --sin-planta-centro
+  se reproduce 0047 (reducción lineal con r solo dentro de r_tope ≈ 0,52 m);
 - igual en las ocho caras y en los 16 sectores.
 """
 import argparse
@@ -36,6 +38,7 @@ from alzado_ferrer_cupulines import leer
 from ajustar_altura_por_vuelo import APOTEMA, encuentros, escribir_glb, mueve, vuelo
 
 Z_BASE, Z_PLENO = 0.21, 0.35
+R_PLANTA = (0.9, 1.3)
 PASO = 0.01
 SIGMA_VERTICE = 0.08
 VECINOS = 24
@@ -73,7 +76,7 @@ def campo(seccion, modelo, sigma):
     return dict(cm=cm, cs=cs, d=d, arbol=cKDTree(cm), v_tope=float(cm[:, 0].max()))
 
 
-def aplicar(p, c):
+def aplicar(p, c, planta_centro=True):
     v = vuelo(p)
     q = np.column_stack([v, p[:, 2]])
     dist, idx = c["arbol"].query(q, k=VECINOS)
@@ -86,9 +89,12 @@ def aplicar(p, c):
     theta = np.arctan2(p[:, 1], p[:, 0])
     cara = np.round(theta / (np.pi / 4)) * (np.pi / 4)
     dr = dv / np.cos(theta - cara)
-    r_tope = APOTEMA - c["v_tope"]
-    dentro = r < r_tope
-    dr[dentro] *= r[dentro] / r_tope
+    if planta_centro:
+        dr *= suave((r - R_PLANTA[0]) / (R_PLANTA[1] - R_PLANTA[0]))
+    else:
+        r_tope = APOTEMA - c["v_tope"]
+        dentro = r < r_tope
+        dr[dentro] *= r[dentro] / r_tope
     dr = np.minimum(dr, 0.9 * r)  # nunca cruza el eje
     escala = np.where(r > 1e-9, (r - dr) / np.maximum(r, 1e-9), 1.0)
     out = p.copy()
@@ -120,15 +126,16 @@ def main():
     ap.add_argument("--sigma", type=float, default=0.15, help="suavizado de D a lo largo del perfil (m)")
     ap.add_argument("--verificacion", type=Path, help="informe de comprobar_alturas_visita.py para la ficha")
     ap.add_argument("--encaje", type=Path, help="informe de comprobar_encaje_pano_glb.py para la ficha")
+    ap.add_argument("--sin-planta-centro", action="store_true", help="reproduce 0047: la corona se mueve en planta")
     a = ap.parse_args()
-    a.verificacion, a.encaje, a.salida, a.informe = (
-        None if q is None else q.resolve() for q in (a.verificacion, a.encaje, a.salida, a.informe))
+    a.entrada, a.verificacion, a.encaje, a.salida, a.informe = (
+        None if q is None else q.resolve() for q in (a.entrada, a.verificacion, a.encaje, a.salida, a.informe))
     seccion, modelo = (json.loads(q.read_text()) for q in (a.seccion, a.modelo))
     sha_entrada = hashlib.sha256(gzip.decompress(a.entrada.read_bytes())).hexdigest()
     assert modelo["sha256_glb_descomprimido"] == sha_entrada, "la silueta del modelo es de otro GLB"
     c = campo(seccion, modelo, a.sigma)
     mallas = leer(a.entrada)
-    cambios = {k: aplicar(v, c) for k, (v, _) in mallas.items() if mueve(k)}
+    cambios = {k: aplicar(v, c, not a.sin_planta_centro) for k, (v, _) in mallas.items() if mueve(k)}
     archivo, sha = escribir_glb(a.entrada, a.salida, cambios, mallas)
     releido = leer(archivo)
     for k, (v, f) in mallas.items():
@@ -172,7 +179,7 @@ def main():
     informe = dict(
         entrada=str(a.entrada.relative_to(ROOT)), sha256_entrada=sha_entrada, salida=str(archivo.relative_to(ROOT)),
         sha256_salida=sha, sha256_script=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-        parametros=dict(sigma_m=a.sigma, sigma_vertice_m=SIGMA_VERTICE, vecinos=VECINOS, z_base_m=Z_BASE,
+        parametros=dict(planta_centro=not a.sin_planta_centro, r_planta_m=list(R_PLANTA), sigma_m=a.sigma, sigma_vertice_m=SIGMA_VERTICE, vecinos=VECINOS, z_base_m=Z_BASE,
                         z_pleno_m=Z_PLENO, v_tope_glb_m=c["v_tope"]),
         desplazamiento_en_el_perfil=muestras, grupos=grupos,
         boca_cupulines=dict(antes=boca_cupulines(mallas), despues=boca_cupulines(releido)), encuentros_abiertos=encuentros(mallas, cambios))

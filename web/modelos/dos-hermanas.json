@@ -2,13 +2,13 @@
   "obj": "renders/previas/cupula_campo_vigente_1400.obj",
   "sha256_obj": "23ee5e06e3fd0b1dbc74746e9f8951a4febc5b1ec70253c9d93e6c942b8ceb45",
   "sha256_mtl": "b78a5fdc88d23e176723362bc800e217b2ccd108a3f6d60394ac18f4a1cc7c47",
-  "sha256_glb": "f4e7fd520058533a637e67e466cf98143f8e54bed17944bf9ff030e8a3bbcec0",
+  "sha256_glb": "e2aa6e4dcbb64cd81cd660b927b1d71c05bf23dbeae02c1bd0d44108d0d47d01",
   "blender": "4.5.15 LTS",
   "cateto_m": 0.22381466813208983,
   "suelo_m": -11.272,
   "mallas": 181,
   "triangulos": 1092992,
-  "bytes_gzip": 21651431,
+  "bytes_gzip": 21572118,
   "borde_clave": 266,
   "cota_max_clave_m": 4.67,
   "puntos_visibilidad": 543285,
@@ -149,16 +149,16 @@
     }
   },
   "verificacion_alturas": {
-    "archivo": "datos/comprobacion_visita_0047.json",
-    "sha256": "02daab4f5e668d0ae4827d03f41e8801e3eb5398cc303f148dacfd94deb24d24",
+    "archivo": "datos/comprobacion_visita_0050.json",
+    "sha256": "962dc66db2f6957c8a136286143cad066da7f6069866ffcb31b7a928cbfc0421",
     "cobertura": {
       "64": {
         "rayos": 3096,
-        "sin_cubierta": 110
+        "sin_cubierta": 111
       },
       "128": {
         "rayos": 12644,
-        "sin_cubierta": 367
+        "sin_cubierta": 377
       }
     },
     "sector": {
@@ -200,16 +200,16 @@
   "iluminacion_vertices": {
     "metodo": "luz_de_vanos recalculada sobre esta geometr\u00eda (scripts/reiluminar_visita.py)",
     "sha256_script": "12f1151e8df2750cd7ae8dec200580b81a221ca870edaaeade43785987becbb7",
-    "sha256_glb_entrada": "e0eefe27b430106b855aad002e1fc44ec45d9f5942dd15d3d604c062e4ed6fc4",
+    "sha256_glb_entrada": "6a58f546401559d4517314d00dbc42fd51441231a6afde058cb73439c3d30e9d",
     "vertices": 1163378,
     "cambio_mediano": 0.0,
-    "cambio_p95": 0.3398,
+    "cambio_p95": 0.4194,
     "cambio_max": 0.6815,
-    "vertices_cambio_mayor_0_05": 245301
+    "vertices_cambio_mayor_0_05": 255472
   },
   "ensayo_perfil": {
     "script": "scripts/ensayar_perfil_normal.py",
-    "informe": "datos/ensayo_perfil_normal.json"
+    "informe": "datos/ensayo_perfil_normal_0050.json"
   },
   "comprobacion_boca": {
     "rayos_por_vista": 4225,
@@ -225,7 +225,7 @@
     }
   },
   "verificacion_encaje": {
-    "archivo": "datos/comprobacion_encaje_0047.json",
-    "sha256": "83be9f1449f6f991a3616d48c0e3a9243b29605dfb5b7a52a66dd525e693a5be"
+    "archivo": "datos/comprobacion_encaje_0050.json",
+    "sha256": "1aafd22c135ce56ce9d9760a4b9299985424c66055e4c4e690830b6c3f54cd64"
   }
 }

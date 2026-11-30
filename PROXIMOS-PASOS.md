@@ -1,6 +1,6 @@
 # Próximos pasos
 
-Estado a 2026-11-30 (visita en 0049). Documento de trabajo: se actualiza, no se conserva como
+Estado a 2026-11-30 (visita en 0050). Documento de trabajo: se actualiza, no se conserva como
 histórico. El registro de decisiones va en `docs/decisiones/`.
 
 ---
@@ -39,6 +39,15 @@ la geometría anterior a 0040 y 0048 (anillo oscuro falso alrededor de la
 cúpula). Recalculada con el mismo método del exportador, con control
 que lo reproduce exactamente; misma geometría.
 [0049](docs/decisiones/0049-luz-de-vertices-recalculada.md).
+
+**Clave conservada en planta, 0050.** 0047 encogía la clave un 60 % en planta;
+ahora no se mueve en horizontal dentro de 0,9 m (la planta central vuelve a
+casar con la ortofoto). Corrección: con la medida de 0044, los cupulines
+quedan a 3,005 m frente a 3,187 de la ortofoto (0043: 3,287), así que el empuje
+horizontal del arranque es excesivo según la planta. **Pendiente:** ese
+exceso. **Siguiente:** piloto de mocárabes con las siete piezas de 0016 sobre
+los vanos del paño 00, contrastado con la sección frontal de Almagro.
+[0050](docs/decisiones/0050-clave-conservada-en-planta.md).
 
 ---
 

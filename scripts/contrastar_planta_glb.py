@@ -165,6 +165,7 @@ def lamina(foto, eje, cotas, puntos, centro, destino):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--planta", type=Path, default=PREVIAS / "planta_glb.npz")
+    ap.add_argument("--glb", type=Path, default=ROOT / "web/modelos/dos-hermanas.glb.gz")
     ap.add_argument(
         "--salida", type=Path, default=DATOS / "contraste_planta_glb_0043.json"
     )
@@ -173,7 +174,7 @@ def main():
     registro = json.loads((DATOS / "cupulines.json").read_text())
     fuente = ROOT / registro["fuente"]["ruta"]
     sha_foto = hashlib.sha256(fuente.read_bytes()).hexdigest()
-    glb = ROOT / "web/modelos/dos-hermanas.glb.gz"
+    glb = args.glb
     sha_glb = hashlib.sha256(gzip.decompress(glb.read_bytes())).hexdigest()
     with np.load(args.planta) as planta:
         if (

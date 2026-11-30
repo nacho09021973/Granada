@@ -1,0 +1,34 @@
+{
+ "entrada": "web/modelos/dos-hermanas.glb.gz",
+ "muestras": 3000,
+ "iguales_1e3": 2999,
+ "dif_mediana": 0.0,
+ "dif_p95": 0.0,
+ "dif_max": 0.030945296406500344,
+ "iguales_por_grupo": {
+  "hilada": [
+   1979,
+   1980
+  ],
+  "cupulin": [
+   41,
+   41
+  ],
+  "cupulilla": [
+   98,
+   98
+  ],
+  "adaraja": [
+   227,
+   227
+  ],
+  "sala": [
+   452,
+   452
+  ],
+  "tambor": [
+   129,
+   129
+  ]
+ }
+}
