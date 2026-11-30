@@ -5,6 +5,18 @@ histórico. El registro de decisiones va en `docs/decisiones/`.
 
 ---
 
+## Ensayo de altura global — 30 de noviembre de 2026
+
+Se ensayaron sobre una copia del GLB dos correcciones de altura de toda la
+cúpula hacia la silueta de la sección: por distancia al muro y por cota.
+Desde +1,5 m, la primera ajusta la silueta a ±0,1 m. En el arranque falla:
+hunde 170 565 vértices bajo z = 0. La segunda no hunde nada, pero aplasta
+los cupulines, estira una banda a media altura y no corrige la clave. La
+visita sigue en 0043. **Siguiente:** ajuste local del arranque en el paño 00
+(opción 2). [Ensayo 0045](docs/decisiones/0045-ensayo-de-altura-global.md).
+
+---
+
 ## Planta y alzado del campo — 30 de noviembre de 2026
 
 La comparación con Almagro distingue los 16 cupulines exteriores. En el

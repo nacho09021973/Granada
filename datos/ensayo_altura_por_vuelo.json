@@ -1,0 +1,148 @@
+{
+ "modo": "vuelo",
+ "entrada": "web/modelos/dos-hermanas.glb.gz",
+ "sha256_entrada": "13dc0cdc5940724f7d867ee8b492992b594466c1dd550d3167c88b618c8221d0",
+ "salida": "build/ensayo_altura/modelos/dos-hermanas.glb.gz",
+ "sha256_salida": "c113a88f259462b8c1a0b117876517110347a2b91f082bdae773804733b6424a",
+ "sha256_script": "b05c6cf909b6391fe68076985d97eaf9a314fbd7ddb7207d010480409922d108",
+ "seccion": "datos/vuelo_seccion_cupula.json",
+ "modelo": "datos/vuelo_modelo_silueta_cupula_0043.json",
+ "parametros": {
+  "sigma_m": 0.05,
+  "borde_cornisa_m": 0.3205,
+  "v_campo_m": 0.45,
+  "z_clave_seccion_m": 4.529,
+  "v_tope_glb_m": 3.34,
+  "z_tope_glb_m": 4.5758
+ },
+ "dz_por_vuelo": [
+  {
+   "vuelo_m": 0.25,
+   "z_seccion_m": 0.067,
+   "z_glb_m": 0.267,
+   "dz_m": -0.722
+  },
+  {
+   "vuelo_m": 0.5,
+   "z_seccion_m": 0.067,
+   "z_glb_m": 0.859,
+   "dz_m": -0.753
+  },
+  {
+   "vuelo_m": 0.75,
+   "z_seccion_m": 0.442,
+   "z_glb_m": 1.427,
+   "dz_m": -0.987
+  },
+  {
+   "vuelo_m": 1.0,
+   "z_seccion_m": 0.811,
+   "z_glb_m": 2.036,
+   "dz_m": -1.144
+  },
+  {
+   "vuelo_m": 1.25,
+   "z_seccion_m": 1.306,
+   "z_glb_m": 2.121,
+   "dz_m": -0.834
+  },
+  {
+   "vuelo_m": 1.5,
+   "z_seccion_m": 1.613,
+   "z_glb_m": 2.121,
+   "dz_m": -0.502
+  },
+  {
+   "vuelo_m": 1.75,
+   "z_seccion_m": 1.797,
+   "z_glb_m": 2.544,
+   "dz_m": -0.72
+  },
+  {
+   "vuelo_m": 2.0,
+   "z_seccion_m": 2.042,
+   "z_glb_m": 2.747,
+   "dz_m": -0.695
+  },
+  {
+   "vuelo_m": 2.25,
+   "z_seccion_m": 2.31,
+   "z_glb_m": 3.357,
+   "dz_m": -1.024
+  },
+  {
+   "vuelo_m": 2.5,
+   "z_seccion_m": 2.704,
+   "z_glb_m": 3.763,
+   "dz_m": -1.051
+  },
+  {
+   "vuelo_m": 2.75,
+   "z_seccion_m": 3.185,
+   "z_glb_m": 3.763,
+   "dz_m": -0.638
+  },
+  {
+   "vuelo_m": 3.0,
+   "z_seccion_m": 3.507,
+   "z_glb_m": 4.093,
+   "dz_m": -0.585
+  },
+  {
+   "vuelo_m": 3.25,
+   "z_seccion_m": 3.673,
+   "z_glb_m": 4.373,
+   "dz_m": -0.652
+  }
+ ],
+ "cota_nueva": null,
+ "grupos": {
+  "cupulilla": {
+   "mallas": 65,
+   "vertices": 33218,
+   "dz_min_m": -1.1469,
+   "dz_max_m": -0.0468,
+   "bajo_cero": 0
+  },
+  "cupulin": {
+   "mallas": 16,
+   "vertices": 17043,
+   "dz_min_m": -1.146,
+   "dz_max_m": 0.0,
+   "bajo_cero": 4102
+  },
+  "hilada": {
+   "mallas": 58,
+   "vertices": 787195,
+   "dz_min_m": -1.147,
+   "dz_max_m": 0.0,
+   "bajo_cero": 156567
+  },
+  "Adarajas recortadas del cupulín 00": {
+   "mallas": 1,
+   "vertices": 4022,
+   "dz_min_m": -1.1212,
+   "dz_max_m": -0.7727,
+   "bajo_cero": 3396
+  },
+  "Frentes tallados junto al cupulín 00": {
+   "mallas": 1,
+   "vertices": 18508,
+   "dz_min_m": -1.147,
+   "dz_max_m": -0.0,
+   "bajo_cero": 6500
+  }
+ },
+ "encuentros_abiertos": {
+  "hilada_frente_01_000_A": {
+   "compartidos": 535,
+   "abiertos_1mm": 0,
+   "separacion_max_m": 0.0
+  },
+  "Frentes tallados junto al cupulín 00": {
+   "compartidos": 174,
+   "abiertos_1mm": 0,
+   "separacion_max_m": 0.0002
+  }
+ }
+}
