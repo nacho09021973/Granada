@@ -1,0 +1,231 @@
+{
+  "obj": "renders/previas/cupula_campo_vigente_1400.obj",
+  "sha256_obj": "23ee5e06e3fd0b1dbc74746e9f8951a4febc5b1ec70253c9d93e6c942b8ceb45",
+  "sha256_mtl": "b78a5fdc88d23e176723362bc800e217b2ccd108a3f6d60394ac18f4a1cc7c47",
+  "sha256_glb": "e2aa6e4dcbb64cd81cd660b927b1d71c05bf23dbeae02c1bd0d44108d0d47d01",
+  "blender": "4.5.15 LTS",
+  "cateto_m": 0.22381466813208983,
+  "suelo_m": -11.272,
+  "mallas": 181,
+  "triangulos": 1092992,
+  "bytes_gzip": 21572118,
+  "borde_clave": 266,
+  "cota_max_clave_m": 4.67,
+  "puntos_visibilidad": 543285,
+  "muestras_de_ventana": 16,
+  "geometria_presentacion": [
+    "clave",
+    "cupulin_00",
+    "frentes_locales",
+    "tambor",
+    "hiladas_del_pano_00"
+  ],
+  "sector_00": {
+    "piezas_por_hilada": [
+      16,
+      17
+    ],
+    "fondos_m": [
+      0.0,
+      0.134,
+      0.32050585746765137
+    ],
+    "apoyo": {
+      "aristas": 494,
+      "objetos": [
+        "hilada_frente_01_000_A",
+        "Frentes tallados junto al cupul\u00edn 00"
+      ]
+    },
+    "encaje": "silueta",
+    "desplazamiento_vertical_seccion_m": -0.213,
+    "apotema_m": 3.8657066822052,
+    "encuentros_glb": {
+      "juntas_laterales": 31,
+      "minimo_vertices_por_junta": 17,
+      "vertices_compartidos_entre_hiladas": 1402,
+      "vertices_compartidos_con_pared": 1402
+    },
+    "antes": {
+      "sala": {
+        "rayos_por_ventana": 759,
+        "cielo_por_ventana": [
+          15,
+          13
+        ],
+        "piezas_visibles": [
+          0,
+          0
+        ]
+      },
+      "frontal": {
+        "rayos_por_ventana": 759,
+        "cielo_por_ventana": [
+          155,
+          266
+        ],
+        "piezas_visibles": [
+          0,
+          0
+        ]
+      },
+      "lateral": {
+        "rayos_por_ventana": 759,
+        "cielo_por_ventana": [
+          192,
+          39
+        ],
+        "piezas_visibles": [
+          0,
+          0
+        ]
+      }
+    },
+    "despues": {
+      "sala": {
+        "rayos_por_ventana": 759,
+        "cielo_por_ventana": [
+          15,
+          13
+        ],
+        "piezas_visibles": [
+          16,
+          17
+        ]
+      },
+      "frontal": {
+        "rayos_por_ventana": 759,
+        "cielo_por_ventana": [
+          155,
+          266
+        ],
+        "piezas_visibles": [
+          16,
+          17
+        ]
+      },
+      "lateral": {
+        "rayos_por_ventana": 759,
+        "cielo_por_ventana": [
+          192,
+          39
+        ],
+        "piezas_visibles": [
+          16,
+          17
+        ]
+      }
+    }
+  },
+  "frentes_locales": 10,
+  "fuentes_piloto": {
+    "piloto_asiento.npz": "4cca351fdc1a4ec21c6d94dfb8227fac20f003111e390a3c18ac23f30dddae77",
+    "piezas_recortadas_00.npz": "737625664ba917cbcfd7517106ad9a470376e846593ef41c155aeb358b32a5be"
+  },
+  "sha256_generadores": {
+    "scripts/exportar_visita_web.py": "1e8f3875986428b006f7ce5eeb4fd1358f457ea3e4a92aaf0ac10227f16ecf3a",
+    "scripts/hiladas_ventanas.py": "c960f16df5df54c3782980277e40a1342201ab915a7d6a17ce8feb01cf405d67",
+    "scripts/encajar_frentes_visita.py": "5f0b23692c5d3c2fd022731290f79bfd0f53fed9a237319fa0c728cbb7d7a0fa",
+    "scripts/detalle_visita.py": "888a3252a8bc113d6deba7549f1ee99defae2b3206268a80295513e8a184fc3b",
+    "scripts/talla_cupulin.py": "ad7eb78caf091660d785cd63e10dbb9892143504ecfd683e87b0b4f57f6775fe",
+    "scripts/nicho_escalonado.py": "066a1379456d7373aed46c65a91746c1ff12981d645c5cd562e9e7c23a6ee46d",
+    "datos/alzado_sala.json": "d6edbe8b287c8d83e8e1c794f03dd2766310cc607446d7eb0efbeae88ef26787"
+  },
+  "ajuste_alzado": {
+    "factor_casquetes": 0.45,
+    "pozos": "reduccion_saliente_cupulines.json",
+    "sha256_script": "09e239c1b32fda246a0c6f9701c90c09d1120d49825228c73d2ac1dd873d61e9"
+  },
+  "controles_antes_del_ajuste": {
+    "rayos_por_vista": 4225,
+    "metodo": "GLB importado; mismas c\u00e1maras y destinos antes/despu\u00e9s",
+    "antes": {
+      "sala": 984,
+      "oblicua": 984
+    },
+    "despues": {
+      "sala": 984,
+      "oblicua": 984
+    }
+  },
+  "verificacion_alturas": {
+    "archivo": "datos/comprobacion_visita_0050.json",
+    "sha256": "962dc66db2f6957c8a136286143cad066da7f6069866ffcb31b7a928cbfc0421",
+    "cobertura": {
+      "64": {
+        "rayos": 3096,
+        "sin_cubierta": 111
+      },
+      "128": {
+        "rayos": 12644,
+        "sin_cubierta": 377
+      }
+    },
+    "sector": {
+      "sala": {
+        "rayos_por_ventana": 759,
+        "cielo_por_ventana": [
+          15,
+          13
+        ],
+        "piezas_visibles": [
+          16,
+          17
+        ]
+      },
+      "frontal": {
+        "rayos_por_ventana": 759,
+        "cielo_por_ventana": [
+          155,
+          266
+        ],
+        "piezas_visibles": [
+          16,
+          17
+        ]
+      },
+      "lateral": {
+        "rayos_por_ventana": 759,
+        "cielo_por_ventana": [
+          192,
+          39
+        ],
+        "piezas_visibles": [
+          16,
+          17
+        ]
+      }
+    }
+  },
+  "iluminacion_vertices": {
+    "metodo": "luz_de_vanos recalculada sobre esta geometr\u00eda (scripts/reiluminar_visita.py)",
+    "sha256_script": "12f1151e8df2750cd7ae8dec200580b81a221ca870edaaeade43785987becbb7",
+    "sha256_glb_entrada": "6a58f546401559d4517314d00dbc42fd51441231a6afde058cb73439c3d30e9d",
+    "vertices": 1163378,
+    "cambio_mediano": 0.0,
+    "cambio_p95": 0.4194,
+    "cambio_max": 0.6815,
+    "vertices_cambio_mayor_0_05": 255472
+  },
+  "ensayo_perfil": {
+    "script": "scripts/ensayar_perfil_normal.py",
+    "informe": "datos/ensayo_perfil_normal_0050.json"
+  },
+  "comprobacion_boca": {
+    "rayos_por_vista": 4225,
+    "seguir_cupulin": true,
+    "metodo": "GLB importado; centro de la boca desplazado como el cupul\u00edn 00",
+    "antes": {
+      "sala": 984,
+      "oblicua": 984
+    },
+    "despues": {
+      "sala": 1191,
+      "oblicua": 1218
+    }
+  },
+  "verificacion_encaje": {
+    "archivo": "datos/comprobacion_encaje_0050.json",
+    "sha256": "1aafd22c135ce56ce9d9760a4b9299985424c66055e4c4e690830b6c3f54cd64"
+  }
+}
