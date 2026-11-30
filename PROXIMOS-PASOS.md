@@ -1,7 +1,23 @@
 # Próximos pasos
 
-Estado a 2026-11-22. Documento de trabajo: se actualiza, no se conserva como
+Estado a 2026-11-30. Documento de trabajo: se actualiza, no se conserva como
 histórico. El registro de decisiones va en `docs/decisiones/`.
+
+---
+
+## Planta y alzado del campo — 30 de noviembre de 2026
+
+La comparación con Almagro distingue los 16 cupulines exteriores. En el
+cuerpo, entre 0,9 y 2,7 m de radio, las juntas entre hiladas coinciden con
+los bordes de la ortofoto igual o peor que varios controles girados. Falta
+identificar juntas homólogas en ese tramo para justificar una corrección
+vertical por radio. La visita sigue en la versión 0043.
+[Contraste, datos y láminas de 0044](docs/decisiones/0044-contraste-de-la-planta-y-la-seccion.md).
+
+En la sección se corrigió la lectura de filas fuera de la imagen por encima
+de +4,529 m. A +2 m sobre el arranque, la envolvente del modelo queda
+entre 0,88 y 0,94 m más cerca del muro que la de la sección. La diferencia
+varía con la cota y por sí sola deja indeterminado el movimiento de cada pieza.
 
 ---
 
@@ -36,18 +52,9 @@ visita. Controles y criterio de luz de los vanos en
   calibrada en altura o una vista lateral.
 - **Campo:** en la sección arranca a +0,05/+0,09 m con 0,52–0,58 m de vuelo;
   en el modelo, a unos 0,26 m con 0,36–0,45 m. Afecta a la cornisa y al campo.
-  **Ampliado (22-11, sin decisión todavía):** la silueta lateral completa
-  (`datos/vuelo_seccion_cupula.json` frente a
-  `datos/vuelo_modelo_silueta_cupula_0043.json`) da el campo del modelo
-  0,5–1,2 m más alto a igual vuelo en toda la cúpula, o 0,4–0,6 m más cerca del
-  muro a igual cota; coherente con el exceso de clave de 0032. Opciones
-  planteadas: A) corrección vertical por radio de todo el campo, tras comprobar
-  la planta contra la ortofoto del techo (recomendada); B) solo el arranque;
-  C) documentar como 0044 y parar. Lámina regenerable con
-  `scripts/medir_vuelo_seccion.py --hasta 5.6 --vuelo-max 4.0 --modelo
-  datos/vuelo_modelo_silueta_cupula_0043.json --salida datos/vuelo_seccion_cupula.json
-  --previa renders/previas/0044/vuelo_seccion_cupula.png` (silueta del modelo:
-  `scripts/silueta_glb_seccion.py -- --hasta 5.6 --sufijo _cupula_0043`).
+  La decisión 0044 recoge el contraste de la planta y las diferencias de vuelo
+  medidas cada medio metro en el tramo de sección disponible. El ajuste local
+  de la cornisa y del arranque sigue pendiente de decisión.
 - **Paños 1–7:** el remate queda recortado bajo el canto del muro mientras
   no tengan hiladas.
 
