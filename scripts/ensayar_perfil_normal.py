@@ -118,7 +118,11 @@ def main():
     ap.add_argument("--salida", type=Path, default=ROOT / "build/ensayo_perfil/modelos")
     ap.add_argument("--informe", type=Path, default=ROOT / "datos/ensayo_perfil_normal.json")
     ap.add_argument("--sigma", type=float, default=0.15, help="suavizado de D a lo largo del perfil (m)")
+    ap.add_argument("--verificacion", type=Path, help="informe de comprobar_alturas_visita.py para la ficha")
+    ap.add_argument("--encaje", type=Path, help="informe de comprobar_encaje_pano_glb.py para la ficha")
     a = ap.parse_args()
+    a.verificacion, a.encaje, a.salida, a.informe = (
+        None if q is None else q.resolve() for q in (a.verificacion, a.encaje, a.salida, a.informe))
     seccion, modelo = (json.loads(q.read_text()) for q in (a.seccion, a.modelo))
     sha_entrada = hashlib.sha256(gzip.decompress(a.entrada.read_bytes())).hexdigest()
     assert modelo["sha256_glb_descomprimido"] == sha_entrada, "la silueta del modelo es de otro GLB"
@@ -133,6 +137,20 @@ def main():
     ficha = json.loads(a.entrada.with_name("dos-hermanas.json").read_text())
     ficha.update(sha256_glb=sha, bytes_gzip=archivo.stat().st_size,
                  ensayo_perfil=dict(script="scripts/ensayar_perfil_normal.py", informe=str(a.informe.relative_to(ROOT))))
+    if a.verificacion and a.verificacion.exists():
+        control = json.loads(a.verificacion.read_text())
+        if control["despues"]["sha256_glb"] == sha:
+            ficha["controles_antes_del_ajuste"] = ficha.pop("comprobacion_boca", {})
+            ficha["comprobacion_boca"] = dict(rayos_por_vista=4225, seguir_cupulin=control.get("seguir_cupulin", False),
+                                              metodo="GLB importado; centro de la boca desplazado como el cupulín 00",
+                                              antes=control["antes"]["boca"], despues=control["despues"]["boca"])
+            ficha["verificacion_alturas"] = dict(
+                archivo=str(a.verificacion.relative_to(ROOT)),
+                sha256=hashlib.sha256(a.verificacion.read_bytes()).hexdigest(),
+                cobertura=control["despues"]["cobertura"], sector=control["despues"]["sector"])
+    if a.encaje and a.encaje.exists():
+        ficha["verificacion_encaje"] = dict(archivo=str(a.encaje.relative_to(ROOT)),
+                                            sha256=hashlib.sha256(a.encaje.read_bytes()).hexdigest())
     (a.salida / "dos-hermanas.json").write_text(json.dumps(ficha, indent=2) + "\n")
 
     grupos = {}

@@ -1,0 +1,122 @@
+{
+  "antes": {
+    "archivo": "web/modelos/dos-hermanas.glb.gz",
+    "sha256_glb": "13dc0cdc5940724f7d867ee8b492992b594466c1dd550d3167c88b618c8221d0",
+    "boca": {
+      "sala": 984,
+      "oblicua": 984
+    },
+    "sector": {
+      "sala": {
+        "rayos_por_ventana": 759,
+        "cielo_por_ventana": [
+          15,
+          13
+        ],
+        "piezas_visibles": [
+          16,
+          17
+        ]
+      },
+      "frontal": {
+        "rayos_por_ventana": 759,
+        "cielo_por_ventana": [
+          155,
+          266
+        ],
+        "piezas_visibles": [
+          16,
+          17
+        ]
+      },
+      "lateral": {
+        "rayos_por_ventana": 759,
+        "cielo_por_ventana": [
+          192,
+          39
+        ],
+        "piezas_visibles": [
+          16,
+          17
+        ]
+      }
+    },
+    "cobertura": {
+      "64": {
+        "rayos": 3096,
+        "sin_cubierta": 148
+      },
+      "128": {
+        "rayos": 12644,
+        "sin_cubierta": 622
+      }
+    },
+    "cupulin_00_media": [
+      3.23999,
+      0.61579,
+      0.79935
+    ]
+  },
+  "despues": {
+    "archivo": "build/ensayo_perfil/modelos/dos-hermanas.glb.gz",
+    "sha256_glb": "e0eefe27b430106b855aad002e1fc44ec45d9f5942dd15d3d604c062e4ed6fc4",
+    "boca": {
+      "sala": 1191,
+      "oblicua": 1218
+    },
+    "sector": {
+      "sala": {
+        "rayos_por_ventana": 759,
+        "cielo_por_ventana": [
+          15,
+          13
+        ],
+        "piezas_visibles": [
+          16,
+          17
+        ]
+      },
+      "frontal": {
+        "rayos_por_ventana": 759,
+        "cielo_por_ventana": [
+          155,
+          266
+        ],
+        "piezas_visibles": [
+          16,
+          17
+        ]
+      },
+      "lateral": {
+        "rayos_por_ventana": 759,
+        "cielo_por_ventana": [
+          192,
+          39
+        ],
+        "piezas_visibles": [
+          16,
+          17
+        ]
+      }
+    },
+    "cobertura": {
+      "64": {
+        "rayos": 3096,
+        "sin_cubierta": 110
+      },
+      "128": {
+        "rayos": 12644,
+        "sin_cubierta": 367
+      }
+    },
+    "cupulin_00_media": [
+      2.91445,
+      0.55357,
+      0.59302
+    ]
+  },
+  "criterio_vanos": "cada vano visible (> 0 rayos)",
+  "seguir_cupulin": true,
+  "sha256_script": "936e96bfef372394c6018262c7acf8f5fa8b4eb2c4eab6b9dd91508769a092d1",
+  "limite": "Muestreo fijo, no prueba de estanqueidad ni validaci\u00f3n hist\u00f3rica"
+}

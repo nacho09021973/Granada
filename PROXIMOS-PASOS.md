@@ -1,6 +1,6 @@
 # Próximos pasos
 
-Estado a 2026-11-30. Documento de trabajo: se actualiza, no se conserva como
+Estado a 2026-11-30 (visita en 0048). Documento de trabajo: se actualiza, no se conserva como
 histórico. El registro de decisiones va en `docs/decisiones/`.
 
 ---
@@ -24,8 +24,15 @@ aplica. [Ensayo 0046](docs/decisiones/0046-ensayo-de-arranque-en-el-pano-00.md).
 más cercano de la sección, en las ocho caras, deja la silueta a 0,16 m o
 menos de la sección en todas las cotas. No hunde nada bajo el arranque ni abre
 uniones, y la boca de los cupulines pasa de 3,31 a 3,20 m del eje (ortofoto:
-3,19 m). La clave sigue sin medir. **Siguiente:** llevarlo a la visita.
+3,19 m). La clave sigue sin medir.
 [Ensayo 0047](docs/decisiones/0047-perfil-llevado-a-la-seccion-en-perpendicular.md).
+
+**En la visita, 0048.** GLB `e0eefe27…` en `web/modelos/`. Encaje del paño,
+cobertura (menos huecos) y luz de los vanos pasan; la prueba de la boca del
+cupulín se mide ahora siguiendo su desplazamiento (`--seguir-cupulin`).
+798 tests. **Pendiente:** comprobar la navegación web en un equipo con
+navegador sin ventana, la clave, la línea del borde de la repisa y la
+contradicción del remate. [0048](docs/decisiones/0048-perfil-0047-en-la-visita.md).
 
 ---
 

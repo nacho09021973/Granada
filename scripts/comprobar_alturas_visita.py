@@ -16,7 +16,7 @@ from talla_cupulin import medir_boca
 from hiladas_ventanas import medir_sector
 
 
-def examinar(archivo):
+def examinar(archivo, referencia=None):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     datos = gzip.decompress(archivo.read_bytes())
     with tempfile.TemporaryDirectory() as temporal:
@@ -27,6 +27,11 @@ def examinar(archivo):
     ficha = json.loads(archivo.with_name("dos-hermanas.json").read_text())
     escala = ficha["cateto_m"]
     centro = (np.load(ROOT / "renders/previas/piloto_asiento.npz")["v"][1:192:2] * escala).mean(axis=0)
+    cupulin = bpy.data.objects["cupulin_00"]
+    media = np.mean([cupulin.matrix_world @ v.co for v in cupulin.data.vertices], axis=0)
+    if referencia is not None:
+        # --seguir-cupulin: el centro de la prueba de boca se mueve como el cupulín 00.
+        centro = centro + (media - referencia)
     suelo = ficha["suelo_m"]
     boca = medir_boca(centro, suelo)
     sector = medir_sector(ficha["sector_00"]["apotema_m"], suelo)
@@ -45,7 +50,8 @@ def examinar(archivo):
                 rayos += 1
         cobertura[str(n)] = dict(rayos=rayos, sin_cubierta=int(libres))
     return dict(archivo=str(archivo), sha256_glb=hashlib.sha256(datos).hexdigest(),
-                boca=boca, sector=sector, cobertura=cobertura)
+                boca=boca, sector=sector, cobertura=cobertura,
+                cupulin_00_media=[round(float(x), 5) for x in media])
 
 
 def main():
@@ -56,10 +62,14 @@ def main():
     # Para cambios que alteran los vanos a propósito (0042, nicho más hondo): la
     # luz de cada vano solo tiene que seguir siendo visible, no conservarse.
     ap.add_argument("--vanos-cambiados", action="store_true")
+    # Para cambios que mueven el cupulín 00 (0047): la boca se mide en su nueva posición.
+    ap.add_argument("--seguir-cupulin", action="store_true")
     a = ap.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
-    antes, despues = examinar(a.antes), examinar(a.despues)
+    antes = examinar(a.antes)
+    despues = examinar(a.despues, np.array(antes["cupulin_00_media"]) if a.seguir_cupulin else None)
+    seguir = dict(seguir_cupulin=a.seguir_cupulin)
     criterio = "cada vano visible (> 0 rayos)" if a.vanos_cambiados else "cada vano >= 95 % del anterior"
-    resultado = dict(antes=antes, despues=despues, criterio_vanos=criterio,
+    resultado = dict(antes=antes, despues=despues, criterio_vanos=criterio, **seguir,
                      sha256_script=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                      limite="Muestreo fijo, no prueba de estanqueidad ni validación histórica")
     a.informe.write_text(json.dumps(resultado, indent=2) + "\n")

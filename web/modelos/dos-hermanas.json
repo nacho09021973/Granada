@@ -2,13 +2,13 @@
   "obj": "renders/previas/cupula_campo_vigente_1400.obj",
   "sha256_obj": "23ee5e06e3fd0b1dbc74746e9f8951a4febc5b1ec70253c9d93e6c942b8ceb45",
   "sha256_mtl": "b78a5fdc88d23e176723362bc800e217b2ccd108a3f6d60394ac18f4a1cc7c47",
-  "sha256_glb": "13dc0cdc5940724f7d867ee8b492992b594466c1dd550d3167c88b618c8221d0",
+  "sha256_glb": "e0eefe27b430106b855aad002e1fc44ec45d9f5942dd15d3d604c062e4ed6fc4",
   "blender": "4.5.15 LTS",
   "cateto_m": 0.22381466813208983,
   "suelo_m": -11.272,
   "mallas": 181,
   "triangulos": 1092992,
-  "bytes_gzip": 16850034,
+  "bytes_gzip": 21653375,
   "borde_clave": 266,
   "cota_max_clave_m": 4.67,
   "puntos_visibilidad": 546152,
@@ -138,21 +138,6 @@
   },
   "controles_antes_del_ajuste": {
     "rayos_por_vista": 4225,
-    "antes_de_los_frentes": {
-      "sala": 883,
-      "oblicua": 928
-    },
-    "con_frentes": {
-      "sala": 883,
-      "oblicua": 928
-    },
-    "con_dos_hiladas": {
-      "sala": 883,
-      "oblicua": 928
-    }
-  },
-  "comprobacion_boca": {
-    "rayos_por_vista": 4225,
     "metodo": "GLB importado; mismas c\u00e1maras y destinos antes/despu\u00e9s",
     "antes": {
       "sala": 984,
@@ -164,16 +149,16 @@
     }
   },
   "verificacion_alturas": {
-    "archivo": "datos/comprobacion_visita_0043.json",
-    "sha256": "7d04bfdb4f7556d62436f358f89fa6097467f9147672dadd0b2ec2bea6258203",
+    "archivo": "datos/comprobacion_visita_0047.json",
+    "sha256": "02daab4f5e668d0ae4827d03f41e8801e3eb5398cc303f148dacfd94deb24d24",
     "cobertura": {
       "64": {
         "rayos": 3096,
-        "sin_cubierta": 148
+        "sin_cubierta": 110
       },
       "128": {
         "rayos": 12644,
-        "sin_cubierta": 622
+        "sin_cubierta": 367
       }
     },
     "sector": {
@@ -212,5 +197,26 @@
       }
     }
   },
-  "iluminacion_vertices": "Conservada del control 0038; no recalculada tras el ajuste geom\u00e9trico"
+  "iluminacion_vertices": "Conservada del control 0038; no recalculada tras el ajuste geom\u00e9trico",
+  "ensayo_perfil": {
+    "script": "scripts/ensayar_perfil_normal.py",
+    "informe": "datos/ensayo_perfil_normal.json"
+  },
+  "comprobacion_boca": {
+    "rayos_por_vista": 4225,
+    "seguir_cupulin": true,
+    "metodo": "GLB importado; centro de la boca desplazado como el cupul\u00edn 00",
+    "antes": {
+      "sala": 984,
+      "oblicua": 984
+    },
+    "despues": {
+      "sala": 1191,
+      "oblicua": 1218
+    }
+  },
+  "verificacion_encaje": {
+    "archivo": "datos/comprobacion_encaje_0047.json",
+    "sha256": "83be9f1449f6f991a3616d48c0e3a9243b29605dfb5b7a52a66dd525e693a5be"
+  }
 }

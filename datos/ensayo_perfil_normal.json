@@ -1,9 +1,9 @@
 {
  "entrada": "web/modelos/dos-hermanas.glb.gz",
  "sha256_entrada": "13dc0cdc5940724f7d867ee8b492992b594466c1dd550d3167c88b618c8221d0",
- "salida": "build/ensayo_perfil/modelos/dos-hermanas.glb.gz",
+ "salida": "build/0047/modelos/dos-hermanas.glb.gz",
  "sha256_salida": "e0eefe27b430106b855aad002e1fc44ec45d9f5942dd15d3d604c062e4ed6fc4",
- "sha256_script": "6b5c150b78c7ba2c24cad1d0edabbcf51ec0ea7f60b074a9a2ee415d5a61027b",
+ "sha256_script": "9f45c71fae5fcd75c64208a611cc2193ff6d24c852c27a9bfca555b80a80e747",
  "parametros": {
   "sigma_m": 0.15,
   "sigma_vertice_m": 0.08,
