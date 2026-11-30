@@ -18,8 +18,14 @@ visita sigue en 0043. [Ensayo 0045](docs/decisiones/0045-ensayo-de-altura-global
 campo (hiladas 01–15) y los cupulines, no piezas propias del paño. Empujarlos
 en horizontal en el sector del paño ajusta la silueta hasta +1 m, pero al
 empalmar con el modelo sin tocar se forma un pliegue entre 1,2 y 2,0 m. No se
-aplica. **Siguiente:** corrección en perpendicular al perfil, en las ocho caras.
-[Ensayo 0046](docs/decisiones/0046-ensayo-de-arranque-en-el-pano-00.md).
+aplica. [Ensayo 0046](docs/decisiones/0046-ensayo-de-arranque-en-el-pano-00.md).
+
+**Perfil en perpendicular, 0047.** Llevar cada punto del perfil del GLB al
+más cercano de la sección, en las ocho caras, deja la silueta a 0,16 m o
+menos de la sección en todas las cotas. No hunde nada bajo el arranque ni abre
+uniones, y la boca de los cupulines pasa de 3,31 a 3,20 m del eje (ortofoto:
+3,19 m). La clave sigue sin medir. **Siguiente:** llevarlo a la visita.
+[Ensayo 0047](docs/decisiones/0047-perfil-llevado-a-la-seccion-en-perpendicular.md).
 
 ---
 
